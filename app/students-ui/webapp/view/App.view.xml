@@ -1,0 +1,10 @@
+<mvc:View xmlns:m="sap.m"
+    controllerName="my.cap.app.ui.studentsui.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f">
+    <m:App id="_IDGenApp" >
+        <!-- ✅ FCL is the ROOT control -->
+        <f:FlexibleColumnLayout id="fcl" />
+    </m:App>
+</mvc:View>

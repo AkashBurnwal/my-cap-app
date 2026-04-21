@@ -1,0 +1,28 @@
+<mvc:View controllerName="my.cap.app.ui.studentsui.controller.Master"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="page" title="{i18n>title}">
+        <Button id="_IDGenButton1"
+            text="Create Student"
+            type="Emphasized"
+            press=".onCreateStudent"
+            class="sapUiSmallMargin"/>
+        <List
+            id="studentsList"
+            items="{/Students}"
+            mode="SingleSelectMaster"
+            selectionChange=".onSelectStudent">
+
+            <items>
+                <StandardListItem id="_IDGenStandardListItem"
+                    title="{name}"
+                    description="Stream: {stream}"
+                    info="{student_id}"
+                    type="Navigation"/>
+            </items>
+
+        </List>
+    </Page>
+
+</mvc:View>

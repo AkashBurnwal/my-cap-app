@@ -1,0 +1,147 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "my.cap.app.ui.studentsui",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.22.0",
+      "toolsId": "5d434b75-454d-4c75-a32b-c6b2b21adc55"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v2/student/",
+        "type": "OData",
+        "settings": {
+          "annotations": []
+          
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.146.0",
+      "libs": {
+        "sap.f": {},
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "my.cap.app.ui.studentsui.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "synchronizationMode": "None"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "fcl",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "my.cap.app.ui.studentsui.view",
+        "async": true,
+        "viewPath": "my.cap.app.ui.studentsui.view"
+      },
+      "routes": [
+        {
+          "name": "Master",
+          "pattern": "",
+          "target": ["Master"]
+        },
+        {
+          "pattern": "Students/{student_id}",
+          "name": "Detail",
+          "target": ["Master","Detail"]
+        },
+        {
+          "name": "AddressDetail",
+          "pattern": "Students/{student_id}/Addresses",
+          "target": "AddressDetail"
+
+        }
+      ],
+      "targets": {
+        "Master": {
+          "viewName": "Master",
+          "viewType": "XML",
+          
+          "viewLevel": 1,
+          "controlAggregation": "beginColumnPages"
+        },
+        "Detail": {
+          "viewName": "Detail",
+          "viewType": "XML",
+          
+          "viewLevel": 2,
+          "controlAggregation": "midColumnPages"
+        },
+        "AddressDetail": {
+          "viewName": "AddressDetail",
+          "viewType": "XML",
+          
+          "viewLevel": 3,
+          "controlAggregation": "endColumnPages"
+        }
+
+      }
+    },
+    "rootView": {
+      "viewName": "my.cap.app.ui.studentsui.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

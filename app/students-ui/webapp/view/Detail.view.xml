@@ -1,0 +1,101 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    controllerName="my.cap.app.ui.studentsui.controller.Detail"
+    displayBlock="true">
+
+    <Page id="_IDGenPage1"
+        title="Student Details"
+        showNavButton="true"
+        navButtonPress="onNavBack">
+
+        <!-- HEADER ACTIONS -->
+        <headerContent>
+            <Button id="_IDGenButton"
+                text="Edit"
+                icon="sap-icon://edit"
+                visible="{= !${detailView>/editMode} }"
+                press="onEditStudent"/>
+
+            <Button id="_IDGenButton5"
+                text="Save"
+                type="Emphasized"
+                icon="sap-icon://save"
+                visible="{detailView>/editMode}"
+                press="onSaveStudent"/>
+
+            <Button id="_IDGenButton6"
+                text="Cancel"
+                icon="sap-icon://cancel"
+                visible="{detailView>/editMode}"
+                press="onCancelStudent"/>
+
+            <Button id="_IDGenButton7"
+                text="Delete"
+                icon="sap-icon://delete"
+                type="Negative"
+                visible="{= !${detailView>/editMode} }"
+                press="onDeleteStudent"/>
+        </headerContent>
+
+        <!-- ================= READ MODE ================= -->
+        <form:SimpleForm id="_IDGenSimpleForm"
+            visible="{= !${detailView>/editMode} }"
+            editable="false"
+            layout="ResponsiveGridLayout"
+            labelSpanL="4" labelSpanM="4"
+            columnsL="2" columnsM="1">
+
+            <form:content>
+                <Label id="_IDGenLabel" text="Student ID"/>
+                <Text id="_IDGenText5" text="{student_id}"/>
+
+                <Label id="_IDGenLabel1" text="Name"/>
+                <Text id="_IDGenText6" text="{name}"/>
+
+                <Label id="_IDGenLabel2" text="Stream"/>
+                <Text id="_IDGenText7" text="{stream}"/>
+
+                <Label id="_IDGenLabel3" text="Phone"/>
+                <Text id="_IDGenText8" text="{phone}"/>
+
+                <Label id="_IDGenLabel4" text="House"/>
+                <Text id="_IDGenText9" text="{house}"/>
+            </form:content>
+        </form:SimpleForm>
+
+        <!-- ================= EDIT MODE ================= -->
+        <form:SimpleForm id="_IDGenSimpleForm1"
+            visible="{detailView>/editMode}"
+            editable="true"
+            layout="ResponsiveGridLayout"
+            labelSpanL="4" labelSpanM="4"
+            columnsL="2" columnsM="1">
+
+            <form:content>
+                <Label id="_IDGenLabel5" text="Name" required="true"/>
+                <Input id="_IDGenInput" value="{name}"/>
+
+                <Label id="_IDGenLabel6" text="Stream"/>
+                <Input id="_IDGenInput1" value="{stream}"/>
+
+                <Label id="_IDGenLabel7" text="Phone"/>
+                <Input id="_IDGenInput2" value="{phone}"/>
+
+                <Label id="_IDGenLabel8" text="House"/>
+                <Input id="_IDGenInput3" value="{house}"/>
+            </form:content>
+        </form:SimpleForm>
+
+        <!-- NAVIGATION -->
+        <Toolbar id="_IDGenToolbar" class="sapUiSmallMarginTop">
+            <ToolbarSpacer id="_IDGenToolbarSpacer2"/>
+            <Button id="_IDGenButton8"
+                text="View Addresses"
+                press="onViewAddress"
+                icon="sap-icon://address-book"/>
+        </Toolbar>
+
+    </Page>
+</mvc:View>

@@ -1,0 +1,44 @@
+<mvc:View
+    controllerName="my.cap.app.studentssmart.studentssmart.controller.Master"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar">
+
+    <Page id="_IDGenPage1" title="Students - Smart Controls">
+
+        <!-- Smart Filter Bar -->
+        <smartFilterBar:SmartFilterBar
+            id="SFB"
+            entitySet="Students"
+            persistencyKey="StudentsFilter"/>
+
+        <!-- Smart Table -->
+        <smartTable:SmartTable
+            id="StudentsTable"
+            entitySet="Students"
+            smartFilterId="SFB"
+            tableType="ResponsiveTable"
+            useVariantManagement="true"
+            useTablePersonalisation="true"
+            enableExport="true"
+            header="Students"
+            persistencyKey="SmartStudentsTable"
+            initialise="onSmartTableInit">
+        </smartTable:SmartTable>
+
+
+        <footer>
+            <Toolbar id="_IDGenToolbar">
+                <Button id="_IDGenButton" text="Create Student"
+                        type="Emphasized"
+                        press="onOpenCreateDialog"/>
+                <Button id="_IDGenButton5" text="Edit" press="onOpenEditDialog"/>
+                <Button id="_IDGenButton6" text="Delete" type="Negative" press="onDeleteStudent"/>
+
+            </Toolbar>
+        </footer>
+
+    </Page>
+
+</mvc:View>

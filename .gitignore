@@ -1,0 +1,32 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# CAP generated
+gen/
+.srv/
+.db/
+
+# Local databases
+*.db
+
+# Environment files
+.env
+.env.*
+
+# UI5 build / preload
+dist/
+Component-preload.js
+resources.json
+
+# IDE
+.vscode/
+.settings/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

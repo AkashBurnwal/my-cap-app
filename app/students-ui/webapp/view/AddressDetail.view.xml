@@ -1,0 +1,93 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="my.cap.app.ui.studentsui.controller.AddressDetail"
+    displayBlock="true">
+
+    <Page id="_IDGenPage" title="Addresses">
+
+        <!-- HEADER ACTIONS -->
+        <headerContent>
+            <Button id="_IDGenButton9"
+                text="Edit"
+                icon="sap-icon://edit"
+                visible="{= !${addressView>/editMode} }"
+                press="onEditAddresses"/>
+
+            <Button id="_IDGenButton10"
+                text="Save"
+                type="Emphasized"
+                icon="sap-icon://save"
+                visible="{addressView>/editMode}"
+                press="onSaveAddresses"/>
+
+            <Button id="_IDGenButton11"
+                text="Cancel"
+                icon="sap-icon://cancel"
+                visible="{addressView>/editMode}"
+                press="onCancelAddresses"/>
+
+            <Button id="_IDGenButton12"
+                text="Delete"
+                type="Negative"
+                icon="sap-icon://delete"
+                visible="{addressView>/editMode}"
+                press="onDeleteAddress"/>
+        </headerContent>
+
+        <!-- ============ READ MODE ============ -->
+        <Table id="_IDGenTable"
+            visible="{= !${addressView>/editMode} }"
+            items="{addresses}"
+            growing="true"
+            sticky="ColumnHeaders">
+
+            <columns>
+                <Column id="_IDGenColumn1"><Text id="_IDGenText1" text="City"/></Column>
+                <Column id="_IDGenColumn2"><Text id="_IDGenText2" text="State"/></Column>
+                <Column id="_IDGenColumn3"><Text id="_IDGenText3" text="PIN"/></Column>
+                <Column id="_IDGenColumn4"><Text id="_IDGenText4" text="Full Address"/></Column>
+            </columns>
+
+            <items>
+                <ColumnListItem id="_IDGenColumnListItem">
+                    <cells>
+                        <Text id="_IDGenText10" text="{city}"/>
+                        <Text id="_IDGenText11" text="{state}"/>
+                        <Text id="_IDGenText12" text="{pin}"/>
+                        <Text id="_IDGenText16" text="{full_address}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <!-- ============ EDIT MODE ============ -->
+        <Table
+            id="addrTableEdit"
+            visible="{addressView>/editMode}"
+            items="{addresses}"
+            mode="MultiSelect"
+            growing="true"
+            sticky="ColumnHeaders">
+
+            <columns>
+                <Column id="_IDGenColumn7"><Text id="_IDGenText17" text="City"/></Column>
+                <Column id="_IDGenColumn8"><Text id="_IDGenText18" text="State"/></Column>
+                <Column id="_IDGenColumn9"><Text id="_IDGenText19" text="PIN"/></Column>
+                <Column id="_IDGenColumn10"><Text id="_IDGenText20" text="Full Address"/></Column>
+            </columns>
+
+            <items>
+                <ColumnListItem id="_IDGenColumnListItem1">
+                    <cells>
+                        <Input id="_IDGenInput4" value="{city}"/>
+                        <Input id="_IDGenInput5" value="{state}"/>
+                        <Input id="_IDGenInput6" value="{pin}"/>
+                        <Text id="_IDGenText21" text="{full_address}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+    </Page>
+</mvc:View>

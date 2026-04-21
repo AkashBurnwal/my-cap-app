@@ -1,0 +1,124 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "my.cap.app.studentssmart.studentssmart",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.22.0",
+      "toolsId": "f17c0c4b-6e28-4b23-8ba2-4c5265dca3fc"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v2/student/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "defaultBindingMode": "TwoWay",
+          "useBatch": true,
+          "expand": "addresses"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.146.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.comp": {},
+        "sap.ui.table": {},
+        "sap.ui.layout": {}
+
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "my.cap.app.studentssmart.studentssmart.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "my.cap.app.studentssmart.studentssmart.view",
+        "async": true,
+        "viewPath": "my.cap.app.studentssmart.studentssmart.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMaster",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMaster"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMaster": {
+          "id": "Master",
+          "name": "Master"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "my.cap.app.studentssmart.studentssmart.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
